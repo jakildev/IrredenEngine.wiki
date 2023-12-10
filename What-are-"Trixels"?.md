@@ -2,11 +2,11 @@ A *trixel* is one of the things that makes the Irreden Engine's rendering pipeli
 
 In its simplest definition, a trixel is just half of a voxel face, split diagonally as shown below. Each voxel is made up of 6 trixels.
 
-![trixelMap](https://github.com/jakildev/IrredenEngine/assets/97939606/b394ab3d-3e11-493a-8885-2b07f74defb2)
+![trixelMap](https://github.com/jakildev/IrredenEngine/assets/97939606/d3a6a070-aaa5-447e-b6b0-a1596531835c)
 
 The concept of a trixel happened by accident when experimenting with ray-marching techniques for drawing isometric voxels. Take this group of randomly positioned voxels.
 
-![smallCluster](https://github.com/jakildev/IrredenEngine/assets/97939606/8cf07580-8226-4072-83b4-5337a72e0f17)
+![smallCluster](https://github.com/jakildev/IrredenEngine/assets/97939606/8749385c-3bdf-4f61-8c59-5b1b51566006)
 
 You may notice that for each front voxel face, there are three possible scenarios. 
 * The face is fully visible.
@@ -21,13 +21,13 @@ These facts holds true no matter how many voxels are rendered. Using this knowle
 
 When fully zoomed out, this doesn't make much difference, but the fragment-to-trixel ratio exponentially increases when zooming in. 
 
-![trixelFragmentsVaryingZooms](https://github.com/jakildev/IrredenEngine/assets/97939606/3901b9ba-3656-4f9f-9748-e28508834ab3)
+![trixelFragmentsVaryingZooms](https://github.com/jakildev/IrredenEngine/assets/97939606/0b41b08e-70da-4ca3-b6ce-7711ed004f4d)
 
 This is also the reason that voxels are painted onto a trixel canvas in a compute shader as opposed to a fragment shader. For each voxel, a compute shader worker with a local size of 2x3x1 is invoked to draw each trixel onto the trixel canvas. A voxel's depth is determined by an arithmetic calculation on the voxel's 3D position. No meshes are needed at this stage.
 
 It is interesting to note that after this stage, these trixels wouldn't look like triangles at all. Each trixel is just a single point of color data on the trixel canvas, and if drawn to the screen without the rest of the rendering pipeline, would look something like this.
 
-![singleVoxelStage1](https://github.com/jakildev/IrredenEngine/assets/97939606/d2d31b7e-3f0c-4c65-ad04-3ffc8d54f383)
+![singleVoxelStage1](https://github.com/jakildev/IrredenEngine/assets/97939606/8cbcde54-c956-4b1f-8301-c34a630ed9d7)
 
 So that's where the name "trixel" comes from. Its a single point of data used to represent half of a voxel face.
 

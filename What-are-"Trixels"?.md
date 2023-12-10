@@ -10,12 +10,12 @@ The concept of a trixel happened by accident when experimenting with ray-marchin
 
 You may notice that for each front voxel face, there are three possible scenarios. 
 * The face is fully visible.
-* The face is half obfuscated.
-* The face is fully obfuscated.
+* The face is half obscured.
+* The face is fully obscured.
 
 If we are to break each voxel face in half, we are left with only 2 possible scenarios for each half.
 * The half face is visible.
-* The half face is obfuscated.
+* The half face is obscured.
 
 These facts holds true no matter how many voxels are rendered. Using this knowledge, we are able to make a very powerful optimization. Instead of performing a depth test or raymarch for each *fragment* to determine what color needs to be displayed, we only have to test for each half voxel face. 
 

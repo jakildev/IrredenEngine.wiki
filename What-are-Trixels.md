@@ -1,10 +1,9 @@
-A *trixel* is one of the things that makes the Irreden Engine's rendering pipeline so unique. The name trixel comes from mashing up the two words "triangle" and "pixel", and by the end of this page, you will understand why. 
+A *trixel*, or *triangle pixel*, is a novel and unique aspect of the Irreden Engine. In its simplest definition, a trixel is just half of a voxel face, split diagonally as shown below.
 
-In its simplest definition, a trixel is just half of a voxel face, split diagonally as shown below. Each voxel is made up of 6 trixels.
+![trixelMap](https://github.com/jakildev/IrredenEngine/blob/master/docs/images/wiki/what_are_trixels/trixelMap.png)\
+Each voxel is made up of 6 trixels.
 
-![trixelMap](https://github.com/jakildev/IrredenEngine/blob/master/docs/images/wiki/what_are_trixels/trixelMap.png)
-
-The concept of a trixel happened by accident when experimenting with ray-marching techniques for drawing isometric voxels. Take this group of randomly positioned voxels.
+To illustrate how this concept comes about in the isometric voxel world, take this group of randomly positioned voxels.
 
 ![smallCluster](https://github.com/jakildev/IrredenEngine/blob/master/docs/images/wiki/what_are_trixels/smallCluster.png)
 
@@ -17,7 +16,7 @@ If we are to break each voxel face in half, we are left with only 2 possible sce
 * The half face is visible.
 * The half face is obscured.
 
-These facts holds true no matter how many voxels are rendered. Using this knowledge, we are able to make a very powerful optimization. Instead of performing a depth test or raymarch for each *fragment* to determine what color needs to be displayed, we only have to test for each half voxel face. 
+Using this knowledge, the following optimization is made: Instead of performing a depth test or raymarch for each *fragment* to determine what color needs to be displayed, we only have to test for each half voxel face.
 
 When fully zoomed out, this doesn't make much difference, but the fragment-to-trixel ratio exponentially increases when zooming in. 
 

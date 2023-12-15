@@ -1,0 +1,2 @@
+- Not 120 degree angles
+- 2:1 ratio (diametric)
